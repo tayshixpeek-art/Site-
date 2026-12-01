@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Обои для кастомизации</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2fa;--panel:#fff;--ink:#1d1b33;--mute:#65627f;--line:#dcd8ee;--acc:#c92e72;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13112b;--panel:#1f1c3f;--ink:#f1eefc;--mute:#a7a2ca;--line:#38345f;--acc:#ff86b4;--on:#2a0f1e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13112b;--panel:#1f1c3f;--ink:#f1eefc;--mute:#a7a2ca;--line:#38345f;--acc:#ff86b4;--on:#2a0f1e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:32px clamp(16px,4vw,48px) 64px}
+h1{font:600 clamp(26px,4.4vw,46px)/1.1 Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.lead{margin:0 0 28px;color:var(--mute);max-width:58ch}
+#dev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:20px}
+#dev button{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+#dev b{font-weight:600}
+#dev small{color:var(--mute);font-size:13px}
+#dev button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#dev button.on small{color:inherit;opacity:.75}
+.row{display:flex;gap:12px;align-items:baseline;margin-bottom:12px}
+.lbl{flex:none;width:58px;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.meta{margin:18px 0 0;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--min,280px),1fr));gap:24px 18px;margin-top:16px}
+.item{border:0;padding:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.item canvas{display:block;width:100%;height:auto;border-radius:14px;background:var(--line);transition:filter .15s}
+.item:hover canvas{filter:brightness(1.07)}
+.item b{display:block;margin-top:8px;font-weight:500}
+.item span{color:var(--mute);font-size:13px}
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(1100px,calc(100% - 16px));max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow:auto}
+dialog::backdrop{background:rgba(10,8,24,.74)}
+.vh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px 12px}
+.vh h2{margin:0;font:600 20px/1.2 Unbounded,system-ui,sans-serif}
+.vh .meta{margin:4px 0 0}
+.x,.nav{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.stage{position:relative;display:grid;place-items:center;padding:0 20px}
+.stage canvas{max-width:100%;max-height:calc(100vh - 270px);max-height:calc(100dvh - 270px);min-height:120px;width:auto;height:auto;border-radius:12px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);opacity:.92}
+#pr{left:28px}#nx{right:28px}
+.vf{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 20px 8px}
+select{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;max-width:100%}
+.dl{margin-left:auto;padding:12px 28px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:600 16px Onest,system-ui,sans-serif;cursor:pointer}
+.dl:disabled{opacity:.6;cursor:progress}
+.st{min-height:22px;margin:0;padding:0 20px 16px;color:var(--mute);font-size:14px}
+.wrap h1{padding-right:60px}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 32px;margin:0 0 32px;padding-top:20px;border-top:1px solid var(--line)}
+.intro h2{margin:0 0 4px;font:600 15px/1.3 Onest,system-ui,sans-serif}
+.intro p{margin:0;color:var(--mute);font-size:14px}
+.fbtn{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.fbtn svg{width:22px;height:22px}
+.fbtn i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--acc);color:var(--on);font:600 12px/20px Onest,system-ui,sans-serif;font-style:normal;text-align:center}
+.fbtn i:empty{display:none}
+#drw{margin:0 0 0 auto;height:100vh;height:100dvh;max-height:none;width:min(400px,100%);border-radius:22px 0 0 22px}
+.fg{padding:0 20px 20px}
+.fg h3{margin:0 0 8px;font:600 14px Onest,system-ui,sans-serif}
+.fg input{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.cs{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cs input{min-width:0}
+.fg #dev{margin:0}
+.fg .dl{width:100%;margin:0 0 10px}
+.cta{margin:0 0 36px}
+.rights{grid-column:1/-1}
+.rights p{margin-bottom:14px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 32px}
+.intro h3{margin:0 0 4px;font:600 14px Onest,system-ui,sans-serif}
+.intro ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.ap{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding-top:14px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.rh .meta{margin:0}
+#res{scroll-margin-top:16px}
+@media(max-width:560px){.row{flex-direction:column;gap:6px}.dl{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<button class="fbtn" id="fb" type="button" aria-label="Фильтры и настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg><i id="fbn"></i></button>
+<div class="wrap">
+  <h1>Обои для кастомизации</h1>
+  <p class="lead">Привет! Здесь собраны обои для настройки ваших экранов: цветы, луна, закаты и горы. Выберите устройство и размер, посмотрите обои на весь экран и скачайте их бесплатно.</p>
+  <button class="dl cta" id="cta" type="button">Подобрать обои</button>
+  <div class="intro">
+    <div><h2>О сайте</h2><p><span id="cnt"></span> обоев в четырёх темах. Каждая рисуется в точном размере вашего экрана: от Full HD и 4K до флипов и трифолдов. Форматы JPG, WEBP и PNG.</p></div>
+    <div><h2>Кто сделал</h2><p>Проект ведёт команда «Обои для кастомизации». Все картинки созданы специально для этого сайта.</p></div>
+    <div class="rights"><h2>Авторское право</h2><p>© 2026 «Обои для кастомизации». Все изображения созданы специально для этого сайта, авторские права на них принадлежат проекту. Все права защищены.</p><div class="rl"><div><h3>Можно</h3><ul><li>Бесплатно скачивать и ставить на свои устройства</li><li>Использовать как фон для личных целей</li><li>Делиться ссылкой на этот сайт</li></ul></div><div><h3>Нельзя</h3><ul><li>Продавать обои или выдавать их за свои</li><li>Выкладывать их на других сайтах и в магазинах</li><li>Использовать в рекламе и коммерческих проектах без разрешения автора</li></ul></div></div></div>
+  </div>
+  <section id="res" hidden>
+    <div class="rh"><p class="meta" id="meta"></p><button class="chip" id="ef" type="button">Изменить фильтры</button></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+
+<dialog id="dlg" aria-labelledby="vt">
+  <div class="vh">
+    <div><h2 id="vt"></h2><p class="meta" id="vs"></p></div>
+    <button class="x" id="cl" type="button" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="stage">
+    <button class="nav" id="pr" type="button" aria-label="Предыдущие обои">‹</button>
+    <canvas id="pv" role="img"></canvas>
+    <button class="nav" id="nx" type="button" aria-label="Следующие обои">›</button>
+  </div>
+  <div class="vf">
+    <div class="chips" id="fm"></div>
+    <select id="zs" aria-label="Размер файла"></select>
+    <button class="dl" id="dl" type="button">Скачать</button>
+  </div>
+  <p class="st" id="st" role="status"></p>
+</dialog>
+
+<dialog id="drw" aria-labelledby="dt">
+  <div class="vh"><h2 id="dt">Фильтры</h2><button class="x" id="dx" type="button" aria-label="Закрыть">✕</button></div>
+  <div class="fg"><h3>Устройство</h3><div id="dev"></div></div>
+  <div class="fg"><h3>Размер</h3><div class="chips" id="sz"></div></div>
+  <div class="fg"><h3>Тема</h3><div class="chips" id="th"></div></div>
+  <div class="fg"><h3>Тон</h3><div class="chips" id="ft"></div></div>
+  <div class="fg"><h3>Цвета</h3><div class="chips" id="fw"></div></div>
+  <div class="fg"><h3>Поиск по названию</h3><input type="search" id="fq" placeholder="Например, пионы" autocomplete="off"></div>
+  <div class="fg"><h3>Свой размер</h3>
+    <div class="cs"><input type="number" id="cw" min="320" max="7680" placeholder="Ширина" inputmode="numeric"><span>×</span><input type="number" id="ch" min="320" max="7680" placeholder="Высота" inputmode="numeric"></div>
+    <div class="chips"><button class="chip on" id="ca" type="button">Применить</button><button class="chip" id="cr" type="button">Вернуть готовые размеры</button></div>
+    <p class="meta" id="cm"></p>
+  </div>
+  <div class="fg ap"><button class="dl" id="fz" type="button">Показать обои</button><button class="chip" id="fr" type="button">Сбросить всё</button></div>
+</dialog>
+
+<script>
+const PI2=Math.PI*2;
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const px=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const rgba=(h,a)=>`rgba(${px(h)},${a})`;
+const mix=(a,b,t)=>{const A=px(a),B=px(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t))})`};
+const lg=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach((s,i)=>g.addColorStop(i/(st.length-1),s));return g};
+const rg=(c,x,y,r,h,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(h,a));g.addColorStop(1,rgba(h,0));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)};
+const dot=(c,x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,PI2);c.fill()};
+
+function ridge(c,W,H,R,b,amp){
+  const k=Math.max(1,W/H/1.6),f=[1.2+R()*.8,3+R()*2,8+R()*5].map(v=>v*k),ph=[R()*9,R()*9,R()*9];
+  c.beginPath();c.moveTo(0,H);
+  for(let i=0;i<=200;i++){const u=i/200,v=[.6,.3,.1].reduce((s,w,j)=>s+w*(1-Math.abs(Math.sin(u*f[j]*Math.PI+ph[j]))),0);c.lineTo(u*W,H*(b-amp*v))}
+  c.lineTo(W,H);c.closePath();c.fill();
+}
+function ground(c,W,H,S,R,p,hy,sx){
+  if(p.sea){
+    c.fillStyle=lg(c,0,hy,0,H,p.sea);c.fillRect(0,hy,W,H-hy);
+    for(let i=0;i<60;i++){const k=i/60,w=S*.22*(1-k*.6)*(.3+R()*.9),y=hy+(H-hy)*Math.pow(k,1.3);c.fillStyle=rgba(p.glow,.55*(1-k)*(.3+R()*.7));c.fillRect(sx-w/2,y,w,(H-hy)/70)}
+  }else for(let i=0;i<3;i++){c.fillStyle=mix(p.hill[0],p.hill[1],i/2);ridge(c,W,H,R,.8+i*.07,.07-i*.015)}
+}
+function sun(c,W,H,S,R,p){
+  const hy=H*(p.sea?.62:.7);
+  c.fillStyle=lg(c,0,0,0,hy,p.sky);c.fillRect(0,0,W,H);
+  const sx=W*(.28+R()*.44),sy=hy-S*(.03+R()*.1),r=S*(.065+R()*.035);
+  rg(c,sx,sy,r*9,p.glow,.5);rg(c,sx,sy,r*3,p.sun,.5);dot(c,sx,sy,r,p.sun);
+  for(let i=0;i<14;i++){const y=hy*(.3+R()*.68),x=R()*W,w=S*(.2+R()*.5),h=S*(.005+R()*.012);c.fillStyle=rgba(p.cloud,.1+R()*.22);c.beginPath();c.ellipse(x,y,w,h,0,0,PI2);c.fill()}
+  ground(c,W,H,S,R,p,hy,sx);
+}
+function moon(c,W,H,S,R,p){
+  const hy=H*(p.sea?.66:.72);
+  c.fillStyle=lg(c,0,0,0,hy,p.sky);c.fillRect(0,0,W,H);
+  const mx=W*(.28+R()*.44),my=H*(.2+R()*.18),r=S*(.095+R()*.035);
+  for(let i=0;i<700;i++){const a=.25+R()*.75,q=R();dot(c,R()*W,R()*hy,Math.max(.5,S*.0007*(.5+q*q*3)),`rgba(255,255,255,${a})`)}
+  rg(c,mx,my,r*7,p.glow,.3);rg(c,mx,my,r*2.4,p.glow,.35);
+  c.save();c.beginPath();c.arc(mx,my,r,0,PI2);c.clip();
+  if(p.cres){c.beginPath();c.rect(0,0,W,H);c.moveTo(mx+r*1.45,my-r*.18);c.arc(mx+r*.5,my-r*.18,r*.95,0,PI2);c.clip('evenodd')}
+  c.fillStyle=lg(c,mx-r,my-r,mx+r,my+r,[p.m1,p.m2]);c.fillRect(mx-r,my-r,r*2,r*2);
+  for(let i=0;i<10;i++)dot(c,mx+(R()-.5)*r*1.6,my+(R()-.5)*r*1.6,r*(.05+R()*.14),rgba(p.m2,.3));
+  c.restore();
+  ground(c,W,H,S,R,p,hy,mx);
+}
+function mtn(c,W,H,S,R,p){
+  c.fillStyle=lg(c,0,0,0,H*.75,p.sky);c.fillRect(0,0,W,H);
+  const ox=W*(.25+R()*.5),oy=H*(.18+R()*.2);
+  rg(c,ox,oy,S*.55,p.orb,.55);dot(c,ox,oy,S*.04,p.orb);
+  for(let i=0;i<5;i++){
+    const t=i/4,b=.52+t*.36;
+    c.fillStyle=mix(p.far,p.near,t);ridge(c,W,H,R,b,.2-t*.08);
+    if(i<4){c.fillStyle=lg(c,0,H*(b-.1),0,H*(b+.12),[rgba(p.fog,0),rgba(p.fog,.4)]);c.fillRect(0,0,W,H)}
+  }
+}
+function bloom(c,x,y,r,R,p){
+  const col=p.pet[R()*p.pet.length|0],n=p.n+(R()*3|0),rot=R()*PI2;
+  for(let k=0;k<2;k++){const s=k?.6:1;
+    for(let i=0;i<n;i++){
+      c.save();c.translate(x,y);c.rotate(rot+k*Math.PI/n+i*PI2/n);
+      c.fillStyle=lg(c,0,0,0,-r*s,[mix(col,'#000000',.4),k?mix(col,'#ffffff',.45):col]);
+      c.globalAlpha=.93;c.beginPath();c.ellipse(0,-r*s*.55,r*s*p.w,r*s*.5,0,0,PI2);c.fill();c.restore();
+    }}
+  dot(c,x,y,r*.15,p.ctr);
+}
+function flo(c,W,H,S,R,p){
+  c.fillStyle=lg(c,0,0,0,H,p.bg);c.fillRect(0,0,W,H);
+  for(let i=0;i<16;i++)rg(c,R()*W,R()*H,S*(.05+R()*.12),p.pet[i%p.pet.length],.28);
+  const F=[];
+  for(let i=0;i<(p.m?34:24);i++){const y=p.m?H*(.4+R()*.58):R()*H,d=p.m?(y/H-.35)/.65:R();F.push({x:R()*W,y,r:S*(.03+d*.085*(.6+R()*.8)),a:R(),b:R()})}
+  F.sort((a,b)=>a.y-b.y);
+  F.forEach(f=>{
+    if(p.m){c.strokeStyle=p.stem;c.lineWidth=f.r*.13;c.lineCap='round';c.beginPath();c.moveTo(f.x+(f.a-.5)*f.r*2,H+f.r);c.quadraticCurveTo(f.x+(f.b-.5)*f.r*3,(H+f.y)/2,f.x,f.y);c.stroke()}
+    bloom(c,f.x,f.y,f.r,R,p);
+  });
+}
+const SC={sun,moon,mtn,flower:flo};
+const GR=(()=>{const n=document.createElement('canvas');n.width=n.height=160;const x=n.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}x.putImageData(d,0,0);return n})();
+function draw(cv,W,H,it){
+  cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  SC[it.t](c,W,H,Math.sqrt(W*H),rng(it.seed),it.p);
+  c.globalAlpha=.045;c.fillStyle=c.createPattern(GR,'repeat');c.fillRect(0,0,W,H);c.globalAlpha=1;
+}
+
+const TH={flower:'Цветы',moon:'Луна',sun:'Закаты',mtn:'Горы'};
+const I=[
+{id:'sunset-peach',t:'sun',n:'Персиковый закат',seed:11,p:{sky:['#2b2a5e','#7b4a9c','#f2788a','#ffb38a','#ffd9a0'],sun:'#fff1c9',glow:'#ffb070',cloud:'#ffd0b8',sea:['#f0a088','#5a3a78','#1d1b44']}},
+{id:'sunset-crimson',t:'sun',n:'Багровый горизонт',seed:23,p:{sky:['#140d2e','#4a1450','#a82350','#ee5a3a','#ffa73e'],sun:'#ffe7a8',glow:'#ff7a3a',cloud:'#ff9a70',hill:['#5a1f48','#0e0716']}},
+{id:'sunset-rose',t:'sun',n:'Розовая дымка',seed:37,p:{sky:['#3b4a8f','#8d7cc8','#f6a6c8','#ffd4cf','#fff0d6'],sun:'#ffffff',glow:'#ffc0d8',cloud:'#ffffff',sea:['#f5c3d4','#7a79bd','#2f3a78']}},
+{id:'sunset-gold',t:'sun',n:'Золотой час',seed:41,p:{sky:['#1c3b6e','#4b78a8','#f3b86a','#ffd98a','#fff2bf'],sun:'#fffbe0',glow:'#ffd37a',cloud:'#fff0c0',hill:['#2f4a45','#0c1614']}},
+{id:'moon-full',t:'moon',n:'Полнолуние',seed:5,p:{sky:['#05061a','#10163f','#27337a','#4a5aa8'],m1:'#fffbe8',m2:'#cfd3e6',glow:'#9fb0ff',hill:['#1a2152','#05061a']}},
+{id:'moon-crescent',t:'moon',n:'Тонкий серп',seed:17,p:{cres:1,sky:['#021a24','#06353f','#0f6670','#3aa0a0'],m1:'#f4fff6',m2:'#bfe3dc',glow:'#6fe0d0',hill:['#0c3a43','#021218']}},
+{id:'moon-crimson',t:'moon',n:'Багровая луна',seed:29,p:{sky:['#12040c','#3a0b22','#7a1c3a','#c2453e'],m1:'#ffd9b0',m2:'#e8896a',glow:'#ff6a4a',hill:['#3a0c22','#0a0208']}},
+{id:'moon-path',t:'moon',n:'Лунная дорожка',seed:44,p:{sky:['#030616','#0c1a45','#1d3b82','#5b86c9'],m1:'#ffffff',m2:'#dbe4f5',glow:'#a9c6ff',sea:['#5b86c9','#1c3a7a','#030818']}},
+{id:'mountain-mist',t:'mtn',n:'Туманные хребты',seed:8,p:{sky:['#7fa6d6','#c3d3ea','#f3dccf','#ffe8d2'],far:'#c9bfe0',near:'#2b3563',fog:'#ffe6d8',orb:'#fff3d8'}},
+{id:'mountain-scarlet',t:'mtn',n:'Алые вершины',seed:19,p:{sky:['#2a1450','#7a2a6a','#e2555a','#ffa060'],far:'#f09a8e',near:'#2a0f33',fog:'#ff9a70',orb:'#ffe2b0'}},
+{id:'mountain-night',t:'mtn',n:'Лунные горы',seed:31,p:{sky:['#050a24','#12235a','#2f4a96','#7f9ad0'],far:'#6f88c4',near:'#050818',fog:'#8da6e0',orb:'#f6f9ff'}},
+{id:'mountain-morning',t:'mtn',n:'Утро в горах',seed:46,p:{sky:['#3f8f9f','#8fd0c0','#e7f1c8','#fff6d6'],far:'#a9dcc6',near:'#144a4a',fog:'#f2ffe8',orb:'#fffbd8'}},
+{id:'flower-peony',t:'flower',n:'Розовые пионы',seed:3,p:{bg:['#2a1738','#6b2f63','#d46a8f','#ffc4cf'],pet:['#ff8fb1','#ffb3c6','#ff6f9f','#ffd0dc'],ctr:'#ffd36a',n:7,w:.3}},
+{id:'flower-violet',t:'flower',n:'Фиалковый луг',seed:13,p:{m:1,bg:['#1e2a5e','#5a58a8','#c19ad6','#ffd2e6'],pet:['#8d6bd6','#b08cf0','#6f55c4','#d1b3ff'],ctr:'#fff1a8',stem:'#2c5a4a',n:6,w:.24}},
+{id:'flower-poppy',t:'flower',n:'Алые маки',seed:27,p:{m:1,bg:['#3b3a78','#c46a8a','#ffb08a','#ffe2b0'],pet:['#ff4a3d','#e8302f','#ff6a4a'],ctr:'#2a1520',stem:'#2f6a3a',n:5,w:.38}},
+{id:'flower-daisy',t:'flower',n:'Ночные ромашки',seed:39,p:{m:1,bg:['#050c24','#0f2a4a','#1d5a6a','#2a8a80'],pet:['#ffffff','#f4f7ff','#e8f2ff'],ctr:'#ffc83a',stem:'#1d6a50',n:14,w:.11}},
+{t:'sun',n:'Лавандовое небо',seed:52,p:{sky:['#2a2060','#6a4fb0','#c58ad8','#f6b4d0','#ffe0d0'],sun:'#fff4e0',glow:'#ffb8d8',cloud:'#ffd8f0',sea:['#e8b0d0','#6a55b0','#241e5c']}},
+{t:'sun',n:'Огненный закат',seed:63,p:{sky:['#2a0a0a','#7a1a10','#d94a10','#ff8a1a','#ffd04a'],sun:'#fff2b0',glow:'#ff8a2a',cloud:'#ff7a40',hill:['#4a1608','#0e0402']}},
+{t:'sun',n:'Бирюзовый вечер',seed:71,p:{sky:['#0a2a4a','#1f6a8a','#4fb0b0','#f0c890','#ffe6b0'],sun:'#fff6d0',glow:'#ffd890',cloud:'#e0f6f0',sea:['#e8c090','#2f8a9a','#0a3050']}},
+{t:'sun',n:'Сиреневый туман',seed:84,p:{sky:['#2e2a60','#7a68b0','#c9a8d8','#f0d0e0','#fff0f0'],sun:'#ffffff',glow:'#f0d0f0',cloud:'#ffffff',hill:['#4a4080','#1c1840']}},
+{t:'sun',n:'Закат над океаном',seed:95,p:{sky:['#0e1f4a','#3a3a8a','#c0507a','#ff8a5a','#ffc87a'],sun:'#ffeab0',glow:'#ff8a5a',cloud:'#ffa07a',sea:['#f08a6a','#7a3a7a','#140f3a']}},
+{t:'sun',n:'Янтарный вечер',seed:106,p:{sky:['#3a2a1a','#8a5a2a','#e0903a','#f8c060','#fff0a8'],sun:'#fffbd8',glow:'#ffc860',cloud:'#ffe0a0',hill:['#4a3018','#140c06']}},
+{t:'moon',n:'Фиолетовая ночь',seed:112,p:{sky:['#0a0618','#241050','#4a2a90','#8a5ac0'],m1:'#fff6ff',m2:'#dcc8ee',glow:'#b890ff',hill:['#2a1860','#08040f']}},
+{t:'moon',n:'Изумрудная луна',seed:123,p:{sky:['#02100e','#06302a','#0f5a46','#3aa07a'],m1:'#f6fff0',m2:'#c0e6cc',glow:'#70e0a8',hill:['#0c3a30','#020a08']}},
+{t:'moon',n:'Серп над морем',seed:134,p:{cres:1,sky:['#040a1a','#0a2a4a','#145a7a','#4aa0b8'],m1:'#f0ffff',m2:'#b8dcea',glow:'#80d8f0',sea:['#3a8aa8','#0e3a5a','#030c18']}},
+{t:'moon',n:'Розовая луна',seed:145,p:{sky:['#14081e','#4a1a50','#9a3a7a','#e07a9a'],m1:'#ffe6ee',m2:'#f0b0c8',glow:'#ff8ab8',hill:['#4a1a48','#0c040e']}},
+{t:'moon',n:'Синий час',seed:156,p:{sky:['#050a28','#14307a','#3a6ac0','#9ac0f0'],m1:'#ffffff',m2:'#e0ecff',glow:'#b0d0ff',sea:['#7aa8e0','#24509a','#060e30']}},
+{t:'moon',n:'Золотой серп',seed:167,p:{cres:1,sky:['#0a0a1c','#1a1a40','#3a2a60','#9a5a60'],m1:'#fff0c0',m2:'#e8c070',glow:'#ffc870',hill:['#2a1a40','#06040c']}},
+{t:'mtn',n:'Розовый рассвет',seed:178,p:{sky:['#5a5aa0','#c090c8','#ffb0b8','#ffe0c8'],far:'#f0c0d0',near:'#3a2a5a',fog:'#ffd8d8',orb:'#fff0e0'}},
+{t:'mtn',n:'Синие гряды',seed:189,p:{sky:['#2a4a8a','#6a90c8','#b0d0f0','#e8f4ff'],far:'#b8d0f0',near:'#14284a',fog:'#e0f0ff',orb:'#ffffff'}},
+{t:'mtn',n:'Зимнее утро',seed:200,p:{sky:['#8aa8c0','#c8dce8','#f0f4f4','#ffffff'],far:'#e0eaf0',near:'#3a5068',fog:'#ffffff',orb:'#fff8e8'}},
+{t:'mtn',n:'Закат в горах',seed:211,p:{sky:['#1a1a4a','#6a3a80','#e07060','#ffc070'],far:'#f0a080',near:'#2a1438',fog:'#ffb080',orb:'#fff0c0'}},
+{t:'mtn',n:'Хвойные склоны',seed:222,p:{sky:['#2a5a6a','#6aa090','#c8d8a8','#f4f0c8'],far:'#a0c8a8',near:'#0e3028',fog:'#e8f4d8',orb:'#fffce0'}},
+{t:'mtn',n:'Северная ночь',seed:233,p:{sky:['#020816','#08283a','#104a5a','#3a8a8a'],far:'#5a9aa0',near:'#020a10',fog:'#6ac0c0',orb:'#e0fff8'}},
+{t:'flower',n:'Нежные тюльпаны',seed:244,p:{m:1,bg:['#8ac0e8','#c8e0f0','#fff0e8','#ffd8d8'],pet:['#ff6a8a','#ffb0c0','#ffd860','#ff8a60'],ctr:'#ffe088',stem:'#3a8a4a',n:6,w:.22}},
+{t:'flower',n:'Сакура',seed:255,p:{bg:['#f8d8e4','#f4b0c8','#e888a8','#b05a88'],pet:['#ffeef4','#ffc8da','#ffdbe8'],ctr:'#d84a7a',n:5,w:.3}},
+{t:'flower',n:'Подсолнухи',seed:266,p:{m:1,bg:['#2a5a9a','#78b0e0','#ffe8a0','#ffd060'],pet:['#ffc820','#ffb000','#ffd848'],ctr:'#5a3010',stem:'#3a7a2a',n:13,w:.13}},
+{t:'flower',n:'Лаванда и ночь',seed:277,p:{bg:['#0a0a2a','#1e1a5a','#4a3a98','#8a6ac8'],pet:['#a888f0','#c8a8ff','#8a68e0','#e0c8ff'],ctr:'#ffe8a0',n:6,w:.2}},
+{t:'flower',n:'Голубые незабудки',seed:288,p:{m:1,bg:['#1a3a6a','#4a80c0','#a0d0f0','#e8f4ff'],pet:['#60a8ff','#90c8ff','#4888f0'],ctr:'#ffe060',stem:'#2a7a4a',n:5,w:.28}},
+{t:'flower',n:'Орхидеи',seed:299,p:{bg:['#1a0a2a','#4a1a5a','#a03a8a','#f088b8'],pet:['#ffb0e0','#ff80c8','#f0a0f0','#fff0fa'],ctr:'#ffe070',n:5,w:.34}}
+];
+const TL={sun:'zakat',moon:'luna',mtn:'gory',flower:'cvety'},CN={};
+I.forEach(it=>{const k=CN[it.t]=(CN[it.t]||0)+1;it.k=k;it.id=`${TL[it.t]}-${String(k).padStart(2,'0')}`;const rgb=(it.p.sky||it.p.bg).map(px),m=[0,1,2].map(j=>rgb.reduce((t,v)=>t+v[j],0)/rgb.length);it.dark=.299*m[0]+.587*m[1]+.114*m[2]<105;it.warm=m[0]>m[2]+8});
+I.sort((a,b)=>a.k-b.k);
+
+const DEV=[
+{n:'ПК и мониторы',s:'Компьютер, ультраширокие экраны',z:[['Full HD',1920,1080],['2K',2560,1440],['4K',3840,2160],['Ультраширокий',3440,1440]]},
+{n:'Ноутбук и планшет',s:'Горизонтально и вертикально',z:[['Ноутбук 16:10',2560,1600],['Ноутбук Full HD',1920,1080],['Планшет 4:3',2048,1536],['Планшет вертикально',1668,2388]]},
+{n:'Телефон, флип, трифолд',s:'Смартфоны и складные экраны',z:[['Телефон',1080,2400],['Телефон QHD+',1440,3200],['Флип',1080,2640],['Фолд раскрыт',2184,1968],['Трифолд раскрыт',2160,1584]]}
+];
+const FM={jpg:{m:'image/jpeg',e:'jpg',n:'JPG'},webp:{m:'image/webp',e:'webp',n:'WEBP'},png:{m:'image/png',e:'png',n:'PNG'}};
+const s={d:0,z:[0,0,0],th:'all',f:'jpg',i:0,tone:'all',warm:'all',q:'',cu:null,go:false};
+const $=q=>document.querySelector(q);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const list=()=>I.filter(x=>(s.th==='all'||x.t===s.th)&&(s.tone==='all'||(s.tone==='dark')===x.dark)&&(s.warm==='all'||(s.warm==='warm')===x.warm)&&x.n.toLowerCase().includes(s.q));
+const dims=()=>s.cu?['Свой размер',...s.cu]:DEV[s.d].z[s.z[s.d]];
+const fit=(W,H,L)=>{const k=L/Math.max(W,H);return[Math.round(W*k),Math.round(H*k)]};
+const dlg=$('#dlg');
+
+function chips(box,items,fn){box.replaceChildren();items.forEach(([k,t])=>{const b=el('button','chip',t);b.type='button';b.dataset.k=k;b.onclick=()=>fn(k);box.append(b)})}
+function mark(box,cur){box.querySelectorAll('[data-k]').forEach(b=>{const on=b.dataset.k===String(cur);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+
+function buildDev(){
+  DEV.forEach((d,i)=>{const b=el('button');b.type='button';b.dataset.k=i;b.append(el('b',0,d.n),el('small',0,d.s));b.onclick=()=>{s.d=i;s.cu=null;buildSz();refresh()};$('#dev').append(b)});
+}
+function buildSz(){
+  const z=DEV[s.d].z;
+  chips($('#sz'),z.map((v,i)=>[i,`${v[0]}, ${v[1]}×${v[2]}`]),i=>{s.z[s.d]=+i;s.cu=null;refresh()});
+  const sel=$('#zs');sel.replaceChildren();
+  z.forEach((v,i)=>{const o=el('option',0,`${v[0]}, ${v[1]}×${v[2]}`);o.value=i;sel.append(o)});
+}
+function refresh(){
+  mark($('#dev'),s.d);mark($('#sz'),s.cu?-1:s.z[s.d]);mark($('#th'),s.th);mark($('#fm'),s.f);mark($('#ft'),s.tone);mark($('#fw'),s.warm);
+  const zs=$('#zs');zs.querySelectorAll('[value=c]').forEach(o=>o.remove());
+  if(s.cu){const o=el('option',0,`Свой размер, ${s.cu[0]}×${s.cu[1]}`);o.value='c';zs.append(o);zs.value='c'}else zs.value=s.z[s.d];
+  $('#fbn').textContent=(s.tone!=='all')+(s.warm!=='all')+!!s.q+!!s.cu||'';
+  const [,W,H]=dims(),[w,h]=fit(W,H,520),L=list(),g=$('#grid');
+  $('#fz').textContent=`Показать обои (${L.length})`;
+  if(!s.go||drw.open){if(dlg.open)show();return}
+  g.replaceChildren();g.style.setProperty('--min',(W>=H?280:170)+'px');
+  $('#meta').textContent=L.length?`${L.length} обоев, размер ${W}×${H}`:'Ничего не нашлось';
+  if(!L.length){const r=el('button','chip','Сбросить фильтры');r.type='button';r.onclick=resetF;g.append(el('p','meta','Измените фильтры или поисковый запрос.'),r)}
+  L.forEach((it,i)=>{
+    const b=el('button','item');b.type='button';b.setAttribute('aria-label',`Открыть: ${it.n}`);
+    const cv=el('canvas');draw(cv,w,h,it);
+    b.append(cv,el('b',0,it.n),el('span',0,TH[it.t]));
+    b.onclick=()=>{s.i=i;dlg.showModal();show()};
+    g.append(b);
+  });
+  if(dlg.open)show();
+}
+function show(){
+  const it=list()[s.i],[,W,H]=dims(),[w,h]=fit(W,H,1500),pv=$('#pv');
+  draw(pv,w,h,it);pv.setAttribute('aria-label',it.n);
+  $('#vt').textContent=it.n;$('#vs').textContent=`${TH[it.t]}, ${W}×${H}`;$('#st').textContent='';
+}
+function step(d){const n=list().length;s.i=(s.i+d+n)%n;show()}
+
+let DL=null;
+(window.claude&&claude.use?claude.use('downloads'):Promise.resolve(null)).then(d=>{DL=d}).catch(()=>{});
+const say=t=>{$('#st').textContent=t};
+async function save(){
+  const b=$('#dl');
+  if(!DL){say('В этом окне скачать файл нельзя. Откройте страницу в браузере.');return}
+  const it=list()[s.i],[,W,H]=dims(),F=FM[s.f];
+  b.disabled=true;say('Готовлю файл…');
+  try{
+    const cv=document.createElement('canvas');draw(cv,W,H,it);
+    const blob=await new Promise((ok,no)=>cv.toBlob(x=>x?ok(x):no(new Error('blob')),F.m,.93));
+    cv.width=cv.height=0;
+    await DL.save({filename:`${it.id}-${W}x${H}.${F.e}`,data:blob});
+    say('Файл сохранён.');
+  }catch(e){
+    const c=e&&e.code;
+    say(c==='declined'?'Скачивание отменено.':c==='too_large'?'Файл слишком большой. Выберите размер поменьше.':c==='host_unavailable'||c==='unavailable'?'В этом окне скачать файл нельзя. Откройте страницу в браузере.':'Не удалось сохранить файл. Попробуйте ещё раз.');
+  }finally{b.disabled=false}
+}
+
+chips($('#th'),[['all','Все'],...Object.entries(TH)],k=>{s.th=k;refresh()});
+chips($('#fm'),Object.entries(FM).map(([k,v])=>[k,v.n]),k=>{s.f=k;mark($('#fm'),k);$('#st').textContent=''});
+$('#zs').onchange=e=>{if(e.target.value!=='c'){s.z[s.d]=+e.target.value;s.cu=null;refresh()}};
+$('#cl').onclick=()=>dlg.close();
+$('#pr').onclick=()=>step(-1);
+$('#nx').onclick=()=>step(1);
+$('#dl').onclick=save;
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+const drw=$('#drw');
+chips($('#ft'),[['all','Любые'],['light','Светлые'],['dark','Тёмные']],k=>{s.tone=k;refresh()});
+chips($('#fw'),[['all','Любые'],['warm','Тёплые'],['cool','Холодные']],k=>{s.warm=k;refresh()});
+$('#fq').oninput=e=>{s.q=e.target.value.trim().toLowerCase();refresh()};
+$('#ca').onclick=()=>{const w=+$('#cw').value,h=+$('#ch').value;if(!(w>=320&&h>=320&&w<=7680&&h<=7680&&w*h<=33177600)){$('#cm').textContent='Укажите ширину и высоту от 320 до 7680 пикселей, не больше 8K по площади.';return}s.cu=[w,h];$('#cm').textContent=`Выбран размер ${w}×${h}.`;refresh()};
+$('#cr').onclick=()=>{s.cu=null;$('#cw').value=$('#ch').value='';$('#cm').textContent='';refresh()};
+function resetF(){Object.assign(s,{tone:'all',warm:'all',q:'',cu:null,th:'all'});$('#fq').value=$('#cw').value=$('#ch').value='';$('#cm').textContent='';refresh()}
+$('#fr').onclick=resetF;
+$('#fb').onclick=$('#cta').onclick=$('#ef').onclick=()=>drw.showModal();
+$('#dx').onclick=()=>drw.close();
+$('#fz').onclick=()=>{s.go=true;$('#res').hidden=false;drw.close()};
+drw.addEventListener('click',e=>{if(e.target===drw)drw.close()});
+drw.addEventListener('close',()=>{if(s.go){refresh();$('#res').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#cnt').textContent=I.length;
+buildDev();buildSz();refresh();
+</script>
+</body>
+</html>
